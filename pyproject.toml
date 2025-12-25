@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "yolo_tracking"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "huggingface-hub",
+  "ipython",
+  "pillow",
+  "reachy-mini[gstreamer]>=1.2.4",
+  "supervision",
+  "timm",
+  "transformers",
+  "torch<2.3.0",
+  "ultralytics"
+]
+keywords = ["reachy-mini-app"]
+
+[project.entry-points."reachy_mini_apps"]
+yolo_tracking = "yolo_tracking.main:YoloTracking"
+
+[tool.setuptools]
+package-dir = { "" = "." }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.setuptools.package-data]
+yolo_tracking = ["**/*"] # Also include all non-.py files
