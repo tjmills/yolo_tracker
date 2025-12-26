@@ -269,13 +269,13 @@ def main(cfg: Config, *, wireless_version: bool, on_device: bool) -> None:
         if wireless_version and not on_device:
             _configure_macos_gstreamer_env()
             logger.info("Using WebRTC backend for fully remote wireless version")
-            mini_ctx = ReachyMini(media_backend="webrtc", localhost_only=False)
+            mini_ctx = ReachyMini(media_backend="webrtc", localhost_only=False, timeout=30)
         elif wireless_version and on_device:
             logger.info("Using GStreamer backend for on-device wireless version")
-            mini_ctx = ReachyMini(media_backend="gstreamer")
+            mini_ctx = ReachyMini(media_backend="gstreamer", timeout=30)
         else:
             logger.info("Using default backend for lite version")
-            mini_ctx = ReachyMini(media_backend="default")
+            mini_ctx = ReachyMini(media_backend="default", timeout=30)
     except (ModuleNotFoundError, ValueError):
         if wireless_version and not on_device:
             _log_remote_media_hints()
