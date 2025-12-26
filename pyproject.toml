@@ -1,36 +1,48 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
-
 
 [project]
 name = "yolo_tracking"
 version = "0.1.0"
-description = "Add your description here"
+description = "Reachy Mini YOLO tracking app"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "huggingface-hub",
-  "ipython",
-  "pillow",
+  "huggingface-hub>=0.23",
+  "ipython>=8.0",
+  "pillow>=10.0",
+
+  # Reachy Mini camera via GStreamer
   "reachy-mini[gstreamer]>=1.2.4",
-  "supervision",
-  "timm",
-  "transformers",
-  "torch<2.3.0",
-  "ultralytics"
+
+  # CV stack
+  "opencv-python-headless>=4.8",
+  "supervision>=0.21",
+  "ultralytics>=8.3",
+
+  # Models
+  "timm>=1.0",
+  "transformers>=4.42",
+  "torch<2.3.0"
 ]
-keywords = ["reachy-mini-app"]
+keywords = ["reachy-mini-app", "yolo", "tracking"]
 
 [project.entry-points."reachy_mini_apps"]
 yolo_tracking = "yolo_tracking.main:YoloTracking"
 
 [tool.setuptools]
-package-dir = { "" = "." }
 include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["yolo_tracking*"]
 
+# Be selective: don't ship everything under the package.
+# Put runtime assets under yolo_tracking/assets/ if needed.
 [tool.setuptools.package-data]
-yolo_tracking = ["**/*"] # Also include all non-.py files
+yolo_tracking = [
+  "assets/**/*",
+  "configs/**/*",
+  "labels/**/*"
+]
